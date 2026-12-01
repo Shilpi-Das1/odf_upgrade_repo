@@ -64,7 +64,11 @@ export BASTION_SSH_KEY="${BASTION_SSH_KEY}"
 cd ${BASE_DIR}
 git clone https://github.com/shilpi-das1/ocs-upi-kvm
 cd ocs-upi-kvm
-git checkout "v${OCP_VERSION}.0"
+if [ "$UPGRADE_OCS_CHANNEL" == "5.0" ]; then
+   git checkout master
+else
+   git checkout "v${OCP_VERSION}.0"
+fi
 git submodule update --init
 
 mkdir -p ${BIN_DIR}
