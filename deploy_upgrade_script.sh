@@ -188,9 +188,12 @@ oc label node worker-2 cluster.ocs.openshift.io/openshift-storage=''
 
 # --- Step 11: create storage-system 
 
-if [[ "$CURRENT_OCS_CHANNEL" == *"4.19"* || "$CURRENT_OCS_CHANNEL" == *"4.20"* || "$CURRENT_OCS_CHANNEL" == *"4.21"* ]]; then
-  echo "Skipping StorageSystem creation for OCS channel: $CURRENT_OCS_CHANNEL"
-else
+if [[ "$CURRENT_OCS_CHANNEL" == *"4.14"* || \
+      "$CURRENT_OCS_CHANNEL" == *"4.15"* || \
+      "$CURRENT_OCS_CHANNEL" == *"4.16"* || \
+      "$CURRENT_OCS_CHANNEL" == *"4.17"* || \
+      "$CURRENT_OCS_CHANNEL" == *"4.18"* ]]; then
+
   cat <<EOF | oc apply -f -
 apiVersion: odf.openshift.io/v1alpha1
 kind: StorageSystem
@@ -202,6 +205,9 @@ spec:
   name: ocs-storagecluster
   namespace: openshift-storage
 EOF
+
+else
+  echo "Skipping StorageSystem creation for OCS channel: $CURRENT_OCS_CHANNEL"
 fi
 # --- Step 11: create storage-cluster  ---
 cat <<EOF | oc apply -f - 
